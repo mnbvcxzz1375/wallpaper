@@ -1,0 +1,337 @@
+{
+  "contentrating": "Everyone",
+  "description": "初雪白昼的冷光与雪夜的暖灯，两段 4K 循环画面可自由切换，也可随系统时间渐变。支持 2K 省电静图、可隐藏时钟、鼠标视差、额外飘雪和轻风声。\n\nTwo 4K loops capture a snowy day and a lantern-lit winter night. Switch scenes manually or let them change with local time. Includes a 2K still-image mode, an optional clock, mouse parallax, snowfall, and winter wind ambience.",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "localization": {
+      "en-us": {
+        "ui_section_art": "── 4K Dual-Video & Day/Night Edition ──",
+        "ui_artwork": "Snow Lighting Edition",
+        "ui_art_day": "Overcast Snow Day (4K Cool Stillness · Recommended)",
+        "ui_art_night": "Warm-Lantern Snow Night (4K Midnight Eye-Care)",
+        "ui_art_auto": "Auto Time Variation (4K Day Snow ↔ Night Lantern)",
+        "ui_motionmode": "Background Source",
+        "ui_motion_video": "Native 4K Cinemagraph Video Loop (Recommended)",
+        "ui_motion_static": "2K Static Artwork (Ultra-Low Power)",
+        "ui_customimage": "Custom Image Override (PNG/JPG/WebP)",
+        "ui_customvideo": "Custom Loop Video Override (.webm / .ogg)",
+        "ui_brightness": "Brightness (%)",
+        "ui_vignette": "Subtle Edge Vignette (%)",
+
+        "ui_section_snow": "── Parallax, Optional Extra Snow & Ambience ──",
+        "ui_showsnow": "Extra JS Optical Snowfall Overlay (Optional)",
+        "ui_snowdensity": "Extra Snowflake Density",
+        "ui_snowspeed": "Extra Fall & Drift Speed (%)",
+        "ui_windstrength": "Extra Breeze Drift",
+        "ui_showfrost": "Subtle Frost Air Glints (Optional)",
+        "ui_parallax": "Mouse 3D Parallax Strength (%)",
+        "ui_breathing": "Ultra-Slow Camera Breathing",
+        "ui_windaudio": "Hushed Winter Wind Ambience (White Noise)",
+        "ui_windvolume": "Wind Ambience Volume (%)",
+
+        "ui_section_clock": "── Minimalist Clock (Toggleable) ──",
+        "ui_showclock": "Show Clock",
+        "ui_clock24h": "24-Hour Format",
+        "ui_showseconds": "Show Seconds",
+        "ui_showdate": "Show Date & Weekday",
+        "ui_clockpos": "Clock Position",
+        "ui_pos_leftcenter": "Left Center (Recommended)",
+        "ui_pos_topleft": "Top Left",
+        "ui_pos_bottomleft": "Bottom Left",
+        "ui_clocksize": "Clock Size (%)",
+        "ui_clockopacity": "Clock Opacity (%)",
+
+        "ui_section_media": "── Optional Media & Audio ──",
+        "ui_showmedia": "Show Now-Playing Media Info",
+        "ui_showvisualizer": "Hairline Audio Spectrum (Optional)",
+        "ui_audioreact": "Frost Shimmer Audio Response (%)"
+      },
+      "zh-chs": {
+        "ui_section_art": "── 4K 双景动态视频与昼夜光影 ──",
+        "ui_artwork": "初雪光影模式",
+        "ui_art_day": "阴雪白昼版（4K 清冷实景动态 · 推荐）",
+        "ui_art_night": "雪夜暖灯版（4K 深夜暖灯动态 · 护眼）",
+        "ui_art_auto": "自动随时间昼夜渐变（4K 白昼 ↔ 雪夜暖灯）",
+        "ui_motionmode": "背景动态源",
+        "ui_motion_video": "原生 4K 动态视频循环（推荐）",
+        "ui_motion_static": "2K 静图模式（极低功耗）",
+        "ui_customimage": "替换为自定义图片（PNG/JPG/WebP）",
+        "ui_customvideo": "替换为循环视频（.webm / .ogg）",
+        "ui_brightness": "画面亮度 (%)",
+        "ui_vignette": "轻微边缘暗角 (%)",
+
+        "ui_section_snow": "── 3D 视差、可选叠加飘雪与氛围音 ──",
+        "ui_showsnow": "叠加额外 JS 飘雪（默认关闭，4K 视频已自带实景雪）",
+        "ui_snowdensity": "额外雪花密度",
+        "ui_snowspeed": "额外雪花飘落速度 (%)",
+        "ui_windstrength": "额外雪花横向风力",
+        "ui_showfrost": "极细冰晶空气微光（可选）",
+        "ui_parallax": "鼠标 3D 景深视差 (%)",
+        "ui_breathing": "极缓镜头呼吸微缩放（可选）",
+        "ui_windaudio": "轻柔雪夜微风白噪音",
+        "ui_windvolume": "微风音量 (%)",
+
+        "ui_section_clock": "── 极简居中时钟（支持一键隐藏） ──",
+        "ui_showclock": "显示时钟",
+        "ui_clock24h": "24 小时制",
+        "ui_showseconds": "显示秒数",
+        "ui_showdate": "显示日期与星期",
+        "ui_clockpos": "时钟位置",
+        "ui_pos_leftcenter": "左侧静谧留白居中（推荐）",
+        "ui_pos_topleft": "左上角",
+        "ui_pos_bottomleft": "左下角",
+        "ui_clocksize": "时钟大小 (%)",
+        "ui_clockopacity": "时钟不透明度 (%)",
+
+        "ui_section_media": "── 可选音乐与媒体联动 ──",
+        "ui_showmedia": "播放音乐时显示极简曲目信息",
+        "ui_showvisualizer": "极细音频微频谱（默认关闭）",
+        "ui_audioreact": "冰晶微光随音乐轻柔呼吸 (%)"
+      }
+    },
+    "properties": {
+      "section_art": {
+        "order": 100,
+        "text": "ui_section_art",
+        "type": "text"
+      },
+      "artwork": {
+        "index": 0,
+        "options": [
+          { "label": "ui_art_day", "value": "day" },
+          { "label": "ui_art_night", "value": "night" },
+          { "label": "ui_art_auto", "value": "auto" }
+        ],
+        "order": 101,
+        "text": "ui_artwork",
+        "type": "combo",
+        "value": "day"
+      },
+      "motionmode": {
+        "index": 0,
+        "options": [
+          { "label": "ui_motion_video", "value": "video" },
+          { "label": "ui_motion_static", "value": "static" }
+        ],
+        "order": 102,
+        "text": "ui_motionmode",
+        "type": "combo",
+        "value": "video"
+      },
+      "customimage": {
+        "fileType": "image",
+        "order": 103,
+        "text": "ui_customimage",
+        "type": "file",
+        "value": ""
+      },
+      "customvideo": {
+        "fileType": "video",
+        "order": 104,
+        "text": "ui_customvideo",
+        "type": "file",
+        "value": ""
+      },
+      "brightness": {
+        "fraction": false,
+        "max": 120,
+        "min": 55,
+        "order": 105,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100
+      },
+      "vignette": {
+        "fraction": false,
+        "max": 75,
+        "min": 0,
+        "order": 106,
+        "text": "ui_vignette",
+        "type": "slider",
+        "value": 14
+      },
+
+      "section_snow": {
+        "order": 200,
+        "text": "ui_section_snow",
+        "type": "text"
+      },
+      "showsnow": {
+        "order": 201,
+        "text": "ui_showsnow",
+        "type": "bool",
+        "value": false
+      },
+      "snowdensity": {
+        "condition": "showsnow.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 10,
+        "order": 202,
+        "text": "ui_snowdensity",
+        "type": "slider",
+        "value": 28
+      },
+      "snowspeed": {
+        "condition": "showsnow.value == true",
+        "fraction": false,
+        "max": 180,
+        "min": 25,
+        "order": 203,
+        "text": "ui_snowspeed",
+        "type": "slider",
+        "value": 72
+      },
+      "windstrength": {
+        "condition": "showsnow.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": -100,
+        "order": 204,
+        "text": "ui_windstrength",
+        "type": "slider",
+        "value": -18
+      },
+      "showfrost": {
+        "order": 205,
+        "text": "ui_showfrost",
+        "type": "bool",
+        "value": false
+      },
+      "parallax": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 206,
+        "text": "ui_parallax",
+        "type": "slider",
+        "value": 24
+      },
+      "breathing": {
+        "order": 207,
+        "text": "ui_breathing",
+        "type": "bool",
+        "value": false
+      },
+      "windaudio": {
+        "order": 208,
+        "text": "ui_windaudio",
+        "type": "bool",
+        "value": false
+      },
+      "windvolume": {
+        "condition": "windaudio.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 5,
+        "order": 209,
+        "text": "ui_windvolume",
+        "type": "slider",
+        "value": 30
+      },
+
+      "section_clock": {
+        "order": 300,
+        "text": "ui_section_clock",
+        "type": "text"
+      },
+      "showclock": {
+        "order": 301,
+        "text": "ui_showclock",
+        "type": "bool",
+        "value": true
+      },
+      "clock24h": {
+        "condition": "showclock.value == true",
+        "order": 302,
+        "text": "ui_clock24h",
+        "type": "bool",
+        "value": true
+      },
+      "showseconds": {
+        "condition": "showclock.value == true",
+        "order": 303,
+        "text": "ui_showseconds",
+        "type": "bool",
+        "value": false
+      },
+      "showdate": {
+        "condition": "showclock.value == true",
+        "order": 304,
+        "text": "ui_showdate",
+        "type": "bool",
+        "value": true
+      },
+      "clockpos": {
+        "condition": "showclock.value == true",
+        "index": 0,
+        "options": [
+          { "label": "ui_pos_leftcenter", "value": "left-center" },
+          { "label": "ui_pos_topleft", "value": "top-left" },
+          { "label": "ui_pos_bottomleft", "value": "bottom-left" }
+        ],
+        "order": 305,
+        "text": "ui_clockpos",
+        "type": "combo",
+        "value": "left-center"
+      },
+      "clocksize": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 140,
+        "min": 65,
+        "order": 306,
+        "text": "ui_clocksize",
+        "type": "slider",
+        "value": 96
+      },
+      "clockopacity": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 15,
+        "order": 307,
+        "text": "ui_clockopacity",
+        "type": "slider",
+        "value": 86
+      },
+
+      "section_media": {
+        "order": 400,
+        "text": "ui_section_media",
+        "type": "text"
+      },
+      "showmedia": {
+        "order": 401,
+        "text": "ui_showmedia",
+        "type": "bool",
+        "value": true
+      },
+      "showvisualizer": {
+        "order": 402,
+        "text": "ui_showvisualizer",
+        "type": "bool",
+        "value": false
+      },
+      "audioreact": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 403,
+        "text": "ui_audioreact",
+        "type": "slider",
+        "value": 30
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "genre": "Girls",
+  "tags": [
+    "Girls",
+    "Relaxing"
+  ],
+  "title": "初雪 · 寒梅 [4K 双景动态视频 / 可去时钟] | First Snow Stillness",
+  "type": "web",
+  "version": 2
+}

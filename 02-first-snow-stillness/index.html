@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初雪 · 寒梅 [4K 双景动态] | First Snow Stillness</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body data-edition="day" data-clock-pos="left-center">
+  <div id="stage" aria-label="First Snow Stillness 4K Dual-Video Wallpaper Stage">
+    <!-- Layer 0: Pixel-locked 4K Flow Cinemagraph Video Loops + 2K Static Instant-Load Posters -->
+    <div id="bg-layer" class="mode-video">
+      <img id="bg-day" class="bg-img" src="assets/snow_day.jpg?v=4" alt="" draggable="false" />
+      <img id="bg-night" class="bg-img" src="assets/snow_night.jpg?v=4" alt="" draggable="false" />
+
+      <video id="bg-video-day" class="bg-vid" src="assets/snow_day_loop.webm?v=1" poster="assets/snow_day.jpg?v=4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="bg-video-night" class="bg-vid" src="assets/snow_night_loop.webm?v=3" poster="assets/snow_night.jpg?v=4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+
+      <img id="bg-custom" class="bg-img" alt="" draggable="false" />
+      <video id="bg-video-custom" class="bg-vid" loop muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+
+    <!-- Layer 1: Gentle edge vignette preserving natural 85mm optical bokeh -->
+    <div id="vignette-layer" aria-hidden="true"></div>
+
+    <!-- Layer 2: Optional extra JS snowfall & frost air glints (off by default in 4K video mode) -->
+    <canvas id="canvas-mid" aria-hidden="true"></canvas>
+
+    <!-- Layer 3: 400-weight centered minimalist clock in left dark slate pocket -->
+    <section id="clock-hud" aria-label="Clock">
+      <div id="clock-time">16:45</div>
+      <div id="clock-meta">
+        <span id="clock-date">DEC 10</span>
+        <span class="meta-dot">·</span>
+        <span id="clock-weekday">THURSDAY</span>
+      </div>
+      <canvas id="audio-filament" class="is-hidden" width="220" height="22" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- Layer 4: Minimalist media capsule (auto-hidden when idle) -->
+    <aside id="media-capsule" class="is-idle" aria-label="Now Playing">
+      <div class="media-cover-wrap">
+        <img id="media-cover" alt="" />
+        <div class="media-cover-fallback">♪</div>
+      </div>
+      <div class="media-info">
+        <div id="media-title">No Media Playing</div>
+        <div id="media-artist">Media Integration</div>
+      </div>
+    </aside>
+
+    <!-- Layer 5: Optional foreground shallow-DOF snow bokeh orbs -->
+    <canvas id="canvas-fg" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- Whisper-quiet browser preview toggle (auto-hidden inside Wallpaper Engine) -->
+  <button id="studio-toggle" type="button" title="切换 4K 日夜动态视频与参数 (H)">
+    <span>4K 日夜动态切换 · H</span>
+  </button>
+
+  <aside id="preview-studio" class="collapsed" aria-label="Browser Preview Controls">
+    <header class="studio-header">
+      <div>
+        <h2>初雪 · 寒梅 4K 动态预览</h2>
+        <p>4K 原生 Flow 双景实拍循环 · 导入 WE 后自动隐藏面板</p>
+      </div>
+      <button id="studio-close" type="button" aria-label="Close">×</button>
+    </header>
+
+    <div class="studio-body">
+      <div class="control-group">
+        <label for="ctrl-artwork">初雪光影模式（4K 双视频无缝渐变）</label>
+        <select id="ctrl-artwork">
+          <option value="day">阴雪白昼版（4K 清冷实景飘雪）</option>
+          <option value="night">雪夜暖灯版（4K 深夜暖灯微风）</option>
+          <option value="auto">自动随时间昼夜渐变（白昼 ↔ 雪夜）</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="ctrl-motionmode">动态画面源</label>
+        <select id="ctrl-motionmode">
+          <option value="video">4K 原生动态视频循环（推荐）</option>
+          <option value="static">2K 静图低功耗模式</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <label><input id="ctrl-clock" type="checkbox" checked /> 显示居中时钟</label>
+        <label><input id="ctrl-snow" type="checkbox" /> 叠加额外 JS 飘雪</label>
+      </div>
+
+      <div class="control-row">
+        <label><input id="ctrl-frost" type="checkbox" /> 细微冰晶微光</label>
+        <label><input id="ctrl-wind-audio" type="checkbox" /> 雪夜轻风白噪音</label>
+      </div>
+
+      <div class="control-group">
+        <label>额外雪花密度 <span id="val-snow">28</span></label>
+        <input id="ctrl-snow-density" type="range" min="10" max="100" value="28" />
+      </div>
+
+      <div class="control-group">
+        <label>鼠标 3D 视差 <span id="val-parallax">24%</span></label>
+        <input id="ctrl-parallax" type="range" min="0" max="100" value="24" />
+      </div>
+
+      <div class="control-group">
+        <label>雪风音量 <span id="val-vol">30%</span></label>
+        <input id="ctrl-wind-vol" type="range" min="5" max="100" value="30" />
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        <span>也可拖入新的图片或 .webm 循环视频替换</span>
+        <label class="file-btn">
+          选择本地文件
+          <input id="local-file-input" type="file" accept="image/*,video/*" />
+        </label>
+        <button id="reset-media-btn" type="button" class="ghost-btn">恢复内置 4K 双景动态</button>
+      </div>
+
+      <div id="studio-toast" class="studio-toast" role="status"></div>
+    </div>
+  </aside>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
