@@ -2,6 +2,8 @@
 
 初雪白昼的冷光，雪夜梅枝间的暖灯。两段 4K 动态画面可手动切换，也可随系统时间渐变。
 
+[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3853805431)
+
 ## 壁纸设置
 
 - 支持 3840×2160 双景循环和 2K 省电静图模式。
