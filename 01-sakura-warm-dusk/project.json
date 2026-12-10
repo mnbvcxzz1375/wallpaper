@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "绯樱 · 暖光 [2K 可去时钟 / 双色昼夜版] — 唯美半写实厚涂人像 × 浅景深写实樱花桌面壁纸。内置同构图「暖色午后焦外版」与「冷色暮蓝版」2K 原画，支持自由切换或随系统时间自动昼夜渐变（Time Variation），搭配极克制浅景深落樱、浮光微尘、轻柔 3D 视差、一键隐藏极简时钟与音乐媒体联动。\n\nSakura Warm Dusk Portrait — Matching Warm Afternoon & Cool Dusk 2K semi-realistic portraits with seamless Day/Night Time Variation crossfade, whisper-subtle DOF sakura petals, sunlit dust, gentle 3D mouse parallax, toggleable minimalist clock, Media Integration, and custom image/WebM video support.",
+  "description": "绯樱 · 暖光 [2K 可去时钟 / 双色昼夜版] — 唯美半写实厚涂人像 × 浅景深写实樱花桌面壁纸。内置同构图「暖色午后焦外版」与「冷色暮蓝版」2K 原画，支持手动切换，也可在本地时间 07:00 和 19:00 淡至黑幕后自动换景，搭配极克制浅景深落樱、浮光微尘、轻柔 3D 视差、一键隐藏极简时钟与音乐媒体联动。\n\nSakura Warm Dusk Portrait — Matching Warm Afternoon & Cool Dusk 2K semi-realistic portraits with automatic fade-through-black scene changes at 07:00 and 19:00 local time, whisper-subtle DOF sakura petals, sunlit dust, gentle 3D mouse parallax, toggleable minimalist clock, Media Integration, and custom image/WebM video support.",
   "file": "index.html",
   "preview": "preview.jpg",
   "general": {
@@ -10,7 +10,7 @@
         "ui_artwork": "Artwork Edition",
         "ui_art_warm": "Warm Amber Bokeh (Latest · Recommended)",
         "ui_art_cool": "Cool Dusk Blue Bokeh (Matching Edition)",
-        "ui_art_auto": "Auto Time Variation (Day Warm ↔ Night Cool)",
+        "ui_art_auto": "Scheduled Day/Night Switch (07:00 / 19:00)",
         "ui_customimage": "Custom Image Override (PNG/JPG/WebP)",
         "ui_customvideo": "Custom Loop Video Override (.webm / .ogg)",
         "ui_brightness": "Brightness (%)",
@@ -47,7 +47,7 @@
         "ui_artwork": "内置画作模式",
         "ui_art_warm": "暖色午后焦外版（最新 · 推荐）",
         "ui_art_cool": "冷色暮蓝焦外版（同构图配套版）",
-        "ui_art_auto": "自动随时间昼夜渐变（白天暖光 ↔ 夜晚暮蓝）",
+        "ui_art_auto": "自动按时间切换（07:00 / 19:00）",
         "ui_customimage": "替换为自定义图片（PNG/JPG/WebP）",
         "ui_customvideo": "替换为循环视频（.webm / .ogg）",
         "ui_brightness": "画面亮度 (%)",
@@ -296,5 +296,5 @@
   ],
   "title": "绯樱 · 暖光 [2K 可去时钟 / 双色昼夜版] | Sakura Warm Dusk",
   "type": "web",
-  "version": 3
+  "version": 4
 }

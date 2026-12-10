@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>初雪 · 寒梅 [4K 双景动态] | First Snow Stillness</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body data-edition="day" data-clock-pos="left-center">
   <div id="stage" aria-label="First Snow Stillness 4K Dual-Video Wallpaper Stage">
@@ -13,8 +13,8 @@
       <img id="bg-day" class="bg-img" src="assets/snow_day.jpg?v=4" alt="" draggable="false" />
       <img id="bg-night" class="bg-img" src="assets/snow_night.jpg?v=4" alt="" draggable="false" />
 
-      <video id="bg-video-day" class="bg-vid" src="assets/snow_day_loop.webm?v=1" poster="assets/snow_day.jpg?v=4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
-      <video id="bg-video-night" class="bg-vid" src="assets/snow_night_loop.webm?v=3" poster="assets/snow_night.jpg?v=4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="bg-video-day" class="bg-vid" src="assets/snow_day_loop.webm?v=1" poster="assets/snow_day.jpg?v=4" loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="bg-video-night" class="bg-vid" src="assets/snow_night_loop.webm?v=3" poster="assets/snow_night.jpg?v=4" loop muted playsinline preload="auto" aria-hidden="true"></video>
 
       <img id="bg-custom" class="bg-img" alt="" draggable="false" />
       <video id="bg-video-custom" class="bg-vid" loop muted playsinline preload="auto" aria-hidden="true"></video>
@@ -51,6 +51,7 @@
 
     <!-- Layer 5: Optional foreground shallow-DOF snow bokeh orbs -->
     <canvas id="canvas-fg" aria-hidden="true"></canvas>
+    <div id="scene-fade" aria-hidden="true"></div>
   </div>
 
   <!-- Whisper-quiet browser preview toggle (auto-hidden inside Wallpaper Engine) -->
@@ -69,11 +70,11 @@
 
     <div class="studio-body">
       <div class="control-group">
-        <label for="ctrl-artwork">初雪光影模式（4K 双视频无缝渐变）</label>
+        <label for="ctrl-artwork">初雪光影模式</label>
         <select id="ctrl-artwork">
           <option value="day">阴雪白昼版（4K 清冷实景飘雪）</option>
           <option value="night">雪夜暖灯版（4K 深夜暖灯微风）</option>
-          <option value="auto">自动随时间昼夜渐变（白昼 ↔ 雪夜）</option>
+          <option value="auto">自动按时间切换（07:00 / 19:00）</option>
         </select>
       </div>
 
@@ -123,6 +124,6 @@
     </div>
   </aside>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

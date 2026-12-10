@@ -3,7 +3,6 @@
   --vignette-alpha: 0.16;
   --clock-scale: 0.95;
   --clock-opacity: 0.82;
-  --cool-mix: 0;
   --media-tint: rgba(242, 214, 198, 0.24);
   --media-text: #f9f3ef;
 }
@@ -36,7 +35,7 @@ body {
   perspective: 1400px;
 }
 
-/* Layer 0: True fine-art dual-edition portraits with seamless hardware crossfade */
+/* Layer 0: Two portrait editions */
 #bg-layer {
   position: absolute;
   inset: -2.4%;
@@ -59,13 +58,9 @@ body {
   pointer-events: none;
 }
 
-#bg-warm {
-  opacity: 1;
-}
-
-#bg-cool {
-  opacity: var(--cool-mix);
-  transition: opacity 1.4s ease;
+body[data-edition="warm"] #bg-cool,
+body[data-edition="cool"] #bg-warm {
+  display: none;
 }
 
 #bg-custom,
@@ -86,6 +81,15 @@ body {
 
 #bg-layer.has-video #bg-video {
   display: block;
+}
+
+#scene-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Layer 1: Whisper-light vignette preserving original creamy optical bokeh */

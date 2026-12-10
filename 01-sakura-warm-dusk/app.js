@@ -1,6 +1,6 @@
 /* ==========================================================================
    绯樱 · 暖光 | Sakura Warm Dusk — Wallpaper Engine Web Runtime
-   True dual-edition 2K portrait crossfade (Warm Amber <-> Cool Dusk Blue)
+   Dual-edition 2K portraits (Warm Amber <-> Cool Dusk Blue)
    with restrained DOF sakura petals, sunlit dust, and toggleable clock.
    ========================================================================== */
 
@@ -56,6 +56,7 @@
 
   const el = {
     bgLayer: document.getElementById("bg-layer"),
+    sceneFade: document.getElementById("scene-fade"),
     bgCustom: document.getElementById("bg-custom"),
     bgVideo: document.getElementById("bg-video"),
     canvasMid: document.getElementById("canvas-mid"),
@@ -77,31 +78,43 @@
   const ctxAudio = el.audioCanvas.getContext("2d");
 
   // --------------------------------------------------------------------------
-  // 1. True Dual-Artwork Day/Night Crossfade & Visual Settings
+  // 1. Day/Night Artwork & Visual Settings
   // --------------------------------------------------------------------------
-  function computeCoolMix() {
-    if (state.artwork === "warm") return 0;
-    if (state.artwork === "cool") return 1;
-    // Smooth automatic real-time Time Variation:
-    // 07:00 - 17:00 => pure warm (0.0)
-    // 17:00 - 20:00 => smooth fade to cool dusk (0 -> 1)
-    // 20:00 - 05:00 => pure cool dusk (1.0)
-    // 05:00 - 07:00 => smooth fade to warm dawn (1 -> 0)
-    const now = new Date();
-    const h = now.getHours() + now.getMinutes() / 60;
-    if (h >= 7 && h < 17) return 0;
-    if (h >= 17 && h < 20) return (h - 17) / 3;
-    if (h >= 5 && h < 7) return 1 - (h - 5) / 2;
-    return 1;
+  const fadeTiming = { duration: 650, easing: "ease-in-out" };
+  let switchingArtwork = false;
+
+  function requestedArtwork(now) {
+    if (state.artwork === "warm" || state.artwork === "cool") return state.artwork;
+    const hour = now.getHours();
+    return hour >= 7 && hour < 19 ? "warm" : "cool";
+  }
+
+  async function updateArtwork(now = new Date()) {
+    if (switchingArtwork || state.isPaused) return;
+    const target = requestedArtwork(now);
+    if (target === document.body.dataset.edition) return;
+    if (state.customimage || state.customvideo) {
+      document.body.dataset.edition = target;
+      return;
+    }
+
+    switchingArtwork = true;
+    const cover = el.sceneFade.animate({ opacity: [0, 1] }, { ...fadeTiming, fill: "forwards" });
+    await cover.finished;
+    // Apply the latest selection only when the cover is fully opaque.
+    document.body.dataset.edition = requestedArtwork(new Date());
+    const reveal = el.sceneFade.animate({ opacity: [1, 0] }, fadeTiming);
+    cover.cancel();
+    await reveal.finished;
+    switchingArtwork = false;
+    updateArtwork();
   }
 
   function applyVisualSettings() {
     const root = document.documentElement;
-    const coolMix = computeCoolMix();
-    document.body.setAttribute("data-edition", coolMix > 0.5 ? "cool" : "warm");
+    updateArtwork();
     document.body.setAttribute("data-clock-pos", state.clockpos);
 
-    root.style.setProperty("--cool-mix", coolMix.toFixed(3));
     root.style.setProperty("--bg-brightness", (state.brightness / 100).toFixed(2));
     root.style.setProperty("--vignette-alpha", (state.vignette / 100).toFixed(2));
     root.style.setProperty("--clock-scale", (state.clocksize / 100).toFixed(2));
@@ -166,9 +179,7 @@
     el.clockDate.textContent = `${MONTHS[now.getMonth()]} ${String(now.getDate()).padStart(2, "0")}`;
     el.clockWeekday.textContent = WEEKDAYS[now.getDay()];
 
-    if (state.artwork === "auto") {
-      document.documentElement.style.setProperty("--cool-mix", computeCoolMix().toFixed(3));
-    }
+    updateArtwork(now);
   }
 
   // --------------------------------------------------------------------------
@@ -487,6 +498,7 @@
 
     setPaused: function (isPaused) {
       state.isPaused = Boolean(isPaused);
+      updateArtwork();
       if (el.bgLayer.classList.contains("has-video")) {
         if (state.isPaused) el.bgVideo.pause();
         else {

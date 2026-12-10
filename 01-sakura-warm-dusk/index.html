@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>绯樱 · 暖光 | Sakura Warm Dusk</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body data-edition="warm" data-clock-pos="left-center">
   <div id="stage" aria-label="Dynamic Wallpaper Stage">
-    <!-- Layer 0: True dual-edition 2K portraits (smooth real crossfade for Day Warm <-> Night Cool) -->
+    <!-- Layer 0: Warm and cool portrait editions -->
     <div id="bg-layer">
       <img id="bg-warm" class="bg-img" src="assets/portrait_warm.jpg?v=5" alt="" draggable="false" />
       <img id="bg-cool" class="bg-img" src="assets/portrait_cool.jpg?v=5" alt="" draggable="false" />
@@ -47,6 +47,7 @@
 
     <!-- Layer 5: Foreground shallow-DOF out-of-focus sakura petals -->
     <canvas id="canvas-fg" aria-hidden="true"></canvas>
+    <div id="scene-fade" aria-hidden="true"></div>
   </div>
 
   <!-- Whisper-quiet browser preview toggle (auto-hidden inside Wallpaper Engine) -->
@@ -69,7 +70,7 @@
         <select id="ctrl-artwork">
           <option value="warm">暖色午后焦外版（最新）</option>
           <option value="cool">冷色暮蓝焦外版（配套版）</option>
-          <option value="auto">自动随时间昼夜渐变（暖 ↔ 冷）</option>
+          <option value="auto">自动按时间切换（07:00 / 19:00）</option>
         </select>
       </div>
 
@@ -106,6 +107,6 @@
     </div>
   </aside>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* ==========================================================================
    初雪 · 寒梅 [4K 双景动态] | First Snow Stillness — Wallpaper Engine Web Runtime
-   - Pixel-locked 4K Google Flow Cinemagraph Day <-> Night real dual-video crossfade
-   - Smart GPU video-decode gating (pauses invisible stream after 1.4s transition)
+   - 4K day/night loops with a fade to black between scenes
+   - Playback limited to the visible built-in video
    - Instant zero-flash 2K poster & low-power static mode fallback
    - Optional 3-layer optical snowfall overlay + offline hushed winter breeze audio
    - 400-weight 0.00px centered minimalist clock + Media Integration + FPS limiter
@@ -63,6 +63,7 @@
 
   const el = {
     bgLayer: document.getElementById("bg-layer"),
+    sceneFade: document.getElementById("scene-fade"),
     bgVideoDay: document.getElementById("bg-video-day"),
     bgVideoNight: document.getElementById("bg-video-night"),
     bgCustom: document.getElementById("bg-custom"),
@@ -172,35 +173,19 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. Dual-Edition 4K Video & Static Day/Night Crossfade + Smart GPU Gating
+  // 2. Day/Night Artwork & Video Playback
   // --------------------------------------------------------------------------
-  let currentNightMix = 0;
-  let pauseHiddenTimer = null;
+  const fadeTiming = { duration: 650, easing: "ease-in-out" };
+  let switchingArtwork = false;
 
-  function computeNightMix() {
-    if (state.artwork === "day") return 0;
-    if (state.artwork === "night") return 1;
-    // Real-time Time Variation:
-    // 07:00 - 17:00 => Overcast Snow Day (0)
-    // 17:00 - 20:00 => Smooth living fade into Warm-Lantern Snow Night (0 -> 1)
-    // 20:00 - 05:00 => Warm-Lantern Snow Night (1)
-    // 05:00 - 07:00 => Smooth living fade back to Dawn Snow (1 -> 0)
-    const now = new Date();
-    const h = now.getHours() + now.getMinutes() / 60;
-    if (h >= 7 && h < 17) return 0;
-    if (h >= 17 && h < 20) return (h - 17) / 3;
-    if (h >= 5 && h < 7) return 1 - (h - 5) / 2;
-    return 1;
+  function requestedArtwork(now) {
+    if (state.artwork === "day" || state.artwork === "night") return state.artwork;
+    const hour = now.getHours();
+    return hour >= 7 && hour < 19 ? "day" : "night";
   }
 
-  function syncBuiltInVideos(immediate) {
-    if (pauseHiddenTimer) {
-      clearTimeout(pauseHiddenTimer);
-      pauseHiddenTimer = null;
-    }
-
-    const customActive = Boolean(state.customvideo || state.customimage);
-    const useVideo = state.motionmode === "video" && !customActive;
+  function syncBuiltInVideos() {
+    const useVideo = state.motionmode === "video" && !state.customvideo && !state.customimage;
     el.bgLayer.classList.toggle("mode-video", useVideo);
 
     if (!useVideo || state.isPaused) {
@@ -209,31 +194,40 @@
       return;
     }
 
-    const needDay = currentNightMix < 0.995;
-    const needNight = currentNightMix > 0.005;
-
-    if (needDay) safePlay(el.bgVideoDay);
-    if (needNight) safePlay(el.bgVideoNight);
-
-    // Pause fully hidden 4K video stream after the 1.4s CSS opacity crossfade finishes to halve GPU load
-    if (!needDay || !needNight) {
-      const pauseIdle = function () {
-        if (state.isPaused || state.motionmode !== "video" || state.customvideo || state.customimage) return;
-        if (currentNightMix >= 0.995) el.bgVideoDay.pause();
-        if (currentNightMix <= 0.005) el.bgVideoNight.pause();
-      };
-      if (immediate) pauseIdle();
-      else pauseHiddenTimer = setTimeout(pauseIdle, 1550);
-    }
+    const isNight = document.body.dataset.edition === "night";
+    const visibleVideo = isNight ? el.bgVideoNight : el.bgVideoDay;
+    const hiddenVideo = isNight ? el.bgVideoDay : el.bgVideoNight;
+    hiddenVideo.pause();
+    if (visibleVideo.paused) safePlay(visibleVideo);
   }
 
-  function applyVisualSettings(immediateVideoSync) {
+  async function updateArtwork(now = new Date()) {
+    if (switchingArtwork || state.isPaused) return;
+    const target = requestedArtwork(now);
+    if (target === document.body.dataset.edition) return;
+    if (state.customimage || state.customvideo) {
+      document.body.dataset.edition = target;
+      return;
+    }
+
+    switchingArtwork = true;
+    const cover = el.sceneFade.animate({ opacity: [0, 1] }, { ...fadeTiming, fill: "forwards" });
+    await cover.finished;
+    // Apply the latest selection only when the cover is fully opaque.
+    document.body.dataset.edition = requestedArtwork(new Date());
+    syncBuiltInVideos();
+    const reveal = el.sceneFade.animate({ opacity: [1, 0] }, fadeTiming);
+    cover.cancel();
+    await reveal.finished;
+    switchingArtwork = false;
+    updateArtwork();
+  }
+
+  function applyVisualSettings() {
     const root = document.documentElement;
-    currentNightMix = computeNightMix();
-    document.body.setAttribute("data-edition", currentNightMix > 0.5 ? "night" : "day");
+    updateArtwork();
     document.body.setAttribute("data-clock-pos", state.clockpos);
 
-    root.style.setProperty("--night-mix", currentNightMix.toFixed(3));
     root.style.setProperty("--bg-brightness", (state.brightness / 100).toFixed(2));
     root.style.setProperty("--vignette-alpha", (state.vignette / 100).toFixed(2));
     root.style.setProperty("--clock-scale", (state.clocksize / 100).toFixed(2));
@@ -245,7 +239,7 @@
 
     updateMediaVisibility();
     syncWindAudio();
-    syncBuiltInVideos(Boolean(immediateVideoSync));
+    syncBuiltInVideos();
   }
 
   function applyBackgroundMedia() {
@@ -255,7 +249,7 @@
       el.bgLayer.classList.remove("has-custom");
       el.bgLayer.classList.add("has-video");
       if (!state.isPaused) safePlay(el.bgVideoCustom);
-      syncBuiltInVideos(true);
+      syncBuiltInVideos();
       return;
     }
 
@@ -270,7 +264,7 @@
       el.bgLayer.classList.remove("has-custom");
       el.bgCustom.removeAttribute("src");
     }
-    syncBuiltInVideos(true);
+    syncBuiltInVideos();
   }
 
   function updateMediaVisibility() {
@@ -297,14 +291,7 @@
     el.clockDate.textContent = `${MONTHS[now.getMonth()]} ${String(now.getDate()).padStart(2, "0")}`;
     el.clockWeekday.textContent = WEEKDAYS[now.getDay()];
 
-    if (state.artwork === "auto") {
-      const nextMix = computeNightMix();
-      if (Math.abs(nextMix - currentNightMix) > 0.001) {
-        currentNightMix = nextMix;
-        document.documentElement.style.setProperty("--night-mix", currentNightMix.toFixed(3));
-        syncBuiltInVideos(false);
-      }
-    }
+    updateArtwork(now);
   }
 
   // --------------------------------------------------------------------------
@@ -456,6 +443,7 @@
     const gust = Math.sin(timeSec * 0.24) * 0.14 + mouse.vx * 0.028;
     const parallaxPx = (state.parallax / 100) * 22;
     const reactBoost = 1 + bassEnergy * (state.audioreact / 100) * 1.1;
+    const nightWarmth = document.body.dataset.edition === "night" ? 1 : 0;
 
     if (state.showfrost && frostGlints.length > 0) {
       for (let i = 0; i < frostGlints.length; i++) {
@@ -472,7 +460,7 @@
         const px = g.x - mouse.x * parallaxPx * g.depth;
         const py = g.y - mouse.y * parallaxPx * g.depth;
 
-        const warmFactor = currentNightMix * Math.max(0, (px / Math.max(1, viewW) - 0.55) / 0.45);
+        const warmFactor = nightWarmth * Math.max(0, (px / Math.max(1, viewW) - 0.55) / 0.45);
         const rr = Math.round(232 + warmFactor * 23);
         const gg = Math.round(242 - warmFactor * 8);
         const bb = Math.round(255 - warmFactor * 42);
@@ -502,7 +490,7 @@
         const px = f.x - mouse.x * parallaxPx * parallaxDepth;
         const py = f.y - mouse.y * parallaxPx * parallaxDepth;
 
-        const warmFactor = currentNightMix * Math.max(0, (px / Math.max(1, viewW) - 0.58) / 0.42);
+        const warmFactor = nightWarmth * Math.max(0, (px / Math.max(1, viewW) - 0.58) / 0.42);
         const rC = Math.round(236 + warmFactor * 19);
         const gC = Math.round(244 - warmFactor * 6);
         const bC = Math.round(254 - warmFactor * 36);
@@ -603,7 +591,7 @@
       if (properties.audioreact) state.audioreact = Number(properties.audioreact.value);
 
       syncParticles();
-      applyVisualSettings(false);
+      applyVisualSettings();
       updateClock();
     },
 
@@ -620,7 +608,8 @@
         if (state.isPaused) el.bgVideoCustom.pause();
         else safePlay(el.bgVideoCustom);
       }
-      syncBuiltInVideos(true);
+      syncBuiltInVideos();
+      updateArtwork();
     }
   };
 
@@ -732,12 +721,12 @@
       state.customvideo = "";
       state.artwork = ctrlArtwork.value;
       applyBackgroundMedia();
-      applyVisualSettings(false);
+      applyVisualSettings();
     });
 
     ctrlMotionMode.addEventListener("change", function () {
       state.motionmode = ctrlMotionMode.value;
-      applyVisualSettings(true);
+      applyVisualSettings();
       toast.textContent = state.motionmode === "video"
         ? "已切换至 4K 原生 Flow 动态视频循环。"
         : "已切换至 2K 静图低功耗模式。";
@@ -745,7 +734,7 @@
 
     ctrlClock.addEventListener("change", function () {
       state.showclock = ctrlClock.checked;
-      applyVisualSettings(false);
+      applyVisualSettings();
     });
 
     ctrlSnow.addEventListener("change", function () {
@@ -811,7 +800,7 @@
       state.motionmode = "video";
       ctrlMotionMode.value = "video";
       applyBackgroundMedia();
-      applyVisualSettings(true);
+      applyVisualSettings();
       toast.textContent = "已恢复内置 4K 双景动态视频。";
     });
 
@@ -830,7 +819,7 @@
 
   resizeCanvases();
   syncParticles();
-  applyVisualSettings(true);
+  applyVisualSettings();
   applyBackgroundMedia();
   updateClock();
   setInterval(updateClock, 1000);

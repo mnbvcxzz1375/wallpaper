@@ -3,7 +3,6 @@
   --vignette-alpha: 0.16;
   --clock-scale: 0.96;
   --clock-opacity: 0.86;
-  --night-mix: 0;
   --media-tint: rgba(206, 224, 240, 0.24);
   --media-text: #f0f5fa;
 }
@@ -59,15 +58,8 @@ body {
   pointer-events: none;
 }
 
-#bg-day {
-  opacity: 1;
-}
-
-#bg-night {
-  opacity: var(--night-mix);
-  transition: opacity 1.4s ease;
-}
-
+body[data-edition="day"] #bg-night,
+body[data-edition="night"] #bg-day,
 #bg-video-day,
 #bg-video-night,
 #bg-custom,
@@ -75,15 +67,9 @@ body {
   display: none;
 }
 
-#bg-layer.mode-video #bg-video-day {
+body[data-edition="day"] #bg-layer.mode-video #bg-video-day,
+body[data-edition="night"] #bg-layer.mode-video #bg-video-night {
   display: block;
-  opacity: 1;
-}
-
-#bg-layer.mode-video #bg-video-night {
-  display: block;
-  opacity: var(--night-mix);
-  transition: opacity 1.4s ease;
 }
 
 #bg-layer.has-custom #bg-day,
@@ -103,6 +89,15 @@ body {
 
 #bg-layer.has-video #bg-video-custom {
   display: block;
+}
+
+#scene-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Layer 1: Restrained edge vignette preserving clean slate-blue winter bokeh */

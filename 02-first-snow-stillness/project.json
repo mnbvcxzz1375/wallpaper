@@ -1,6 +1,6 @@
 {
   "contentrating": "Everyone",
-  "description": "初雪白昼的冷光与雪夜的暖灯，两段 4K 循环画面可自由切换，也可随系统时间渐变。支持 2K 省电静图、可隐藏时钟、鼠标视差、额外飘雪和轻风声。\n\nTwo 4K loops capture a snowy day and a lantern-lit winter night. Switch scenes manually or let them change with local time. Includes a 2K still-image mode, an optional clock, mouse parallax, snowfall, and winter wind ambience.",
+  "description": "初雪白昼的冷光与雪夜的暖灯，两段 4K 循环画面可手动切换，也可在本地时间 07:00 和 19:00 淡至黑幕后自动换景。支持 2K 省电静图、可隐藏时钟、鼠标视差、额外飘雪和轻风声。\n\nTwo 4K loops capture a snowy day and a lantern-lit winter night. Switch manually or fade through black at 07:00 and 19:00 local time. Includes a 2K still-image mode, an optional clock, mouse parallax, snowfall, and winter wind ambience.",
   "file": "index.html",
   "preview": "preview.jpg",
   "general": {
@@ -10,7 +10,7 @@
         "ui_artwork": "Snow Lighting Edition",
         "ui_art_day": "Overcast Snow Day (4K Cool Stillness · Recommended)",
         "ui_art_night": "Warm-Lantern Snow Night (4K Midnight Eye-Care)",
-        "ui_art_auto": "Auto Time Variation (4K Day Snow ↔ Night Lantern)",
+        "ui_art_auto": "Scheduled Day/Night Switch (07:00 / 19:00)",
         "ui_motionmode": "Background Source",
         "ui_motion_video": "Native 4K Cinemagraph Video Loop (Recommended)",
         "ui_motion_static": "2K Static Artwork (Ultra-Low Power)",
@@ -52,7 +52,7 @@
         "ui_artwork": "初雪光影模式",
         "ui_art_day": "阴雪白昼版（4K 清冷实景动态 · 推荐）",
         "ui_art_night": "雪夜暖灯版（4K 深夜暖灯动态 · 护眼）",
-        "ui_art_auto": "自动随时间昼夜渐变（4K 白昼 ↔ 雪夜暖灯）",
+        "ui_art_auto": "自动按时间切换（07:00 / 19:00）",
         "ui_motionmode": "背景动态源",
         "ui_motion_video": "原生 4K 动态视频循环（推荐）",
         "ui_motion_static": "2K 静图模式（极低功耗）",
@@ -333,5 +333,5 @@
   ],
   "title": "初雪 · 寒梅 [4K 双景动态视频 / 可去时钟] | First Snow Stillness",
   "type": "web",
-  "version": 2
+  "version": 3
 }

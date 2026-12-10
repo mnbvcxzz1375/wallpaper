@@ -1,6 +1,6 @@
 # 初雪 · 寒梅 | First Snow Stillness
 
-初雪白昼的冷光，雪夜梅枝间的暖灯。两段 4K 动态画面可手动切换，也可随系统时间渐变。
+初雪白昼的冷光，雪夜梅枝间的暖灯。两段 4K 动态画面可手动切换，自动模式在本地时间 07:00 和 19:00 淡至黑幕后换景。
 
 [在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3853805431)
 
