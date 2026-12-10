@@ -18,3 +18,13 @@ Wallpaper Engine Web 壁纸工程（已定稿，体积约 4.1 MB）。
 1. 将 `01-sakura-warm-dusk` 目录复制到 Wallpaper Engine 安装目录下的 `projects/myprojects/`，保留 `project.json`、`preview.jpg` 和 `assets/`。
 2. 打开 **壁纸编辑器 → 文件 → 打开**，选择《绯樱 · 暖光》。编辑器会读取随工程提供的自定义属性和中英文标签。
 3. 发布时可在 **创意工坊 → 在创意工坊上分享壁纸** 中使用随附的 `preview.jpg`。
+
+## 完整画幅预览
+
+### 暖色午后版
+
+![绯樱 · 暖光，暖色午后版，16:9 完整画幅](assets/portrait_warm.jpg)
+
+### 冷色暮蓝版
+
+![绯樱 · 暖光，冷色暮蓝版，16:9 完整画幅](assets/portrait_cool.jpg)
