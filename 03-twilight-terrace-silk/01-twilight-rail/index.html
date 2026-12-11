@@ -22,7 +22,7 @@
     <canvas id="canvas-mid" aria-hidden="true"></canvas>
 
     <!-- Layer 3: Editorial minimalist clock in left twilight negative space -->
-    <section id="clock-hud" aria-label="Clock">
+    <section id="clock-hud" class="is-hidden" aria-label="Clock">
       <div id="clock-time">12:00</div>
       <div id="clock-meta">
         <span id="clock-date">DEC 11</span>
@@ -33,7 +33,7 @@
     </section>
 
     <!-- Layer 4: Minimalist frosted media capsule (auto-hidden when idle) -->
-    <aside id="media-capsule" class="is-idle" aria-label="Now Playing">
+    <aside id="media-capsule" class="is-idle is-hidden" aria-label="Now Playing">
       <div class="media-cover-wrap">
         <img id="media-cover" alt="" />
         <div class="media-cover-fallback">♪</div>
@@ -66,7 +66,7 @@
 
     <div class="studio-body">
       <div class="control-row">
-        <label><input id="ctrl-clock" type="checkbox" checked /> 显示极简时钟</label>
+        <label><input id="ctrl-clock" type="checkbox" /> 显示极简时钟</label>
         <label><input id="ctrl-petals" type="checkbox" checked /> 海风飘落花瓣</label>
       </div>
 
@@ -112,6 +112,6 @@
     </div>
   </aside>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

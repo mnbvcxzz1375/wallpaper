@@ -195,7 +195,7 @@
         "order": 301,
         "text": "ui_showclock",
         "type": "bool",
-        "value": true
+        "value": false
       },
       "clock24h": {
         "condition": "showclock.value == true",
@@ -269,7 +269,7 @@
         "order": 401,
         "text": "ui_showmedia",
         "type": "bool",
-        "value": true
+        "value": false
       },
       "showvisualizer": {
         "order": 402,
@@ -297,5 +297,5 @@
   ],
   "title": "暮海 · 星夜 [2K 可去时钟] | Twilight Terrace Starry Night",
   "type": "web",
-  "version": 1
+  "version": 2
 }

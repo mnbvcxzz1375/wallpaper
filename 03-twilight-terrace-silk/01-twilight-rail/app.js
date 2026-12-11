@@ -31,7 +31,7 @@
     breezeaudio: false,
     breezevolume: 28,
 
-    showclock: true,
+    showclock: false,
     clock24h: true,
     showseconds: false,
     showdate: true,
@@ -39,7 +39,7 @@
     clocksize: 96,
     clockopacity: 88,
 
-    showmedia: true,
+    showmedia: false,
     showvisualizer: false,
     audioreact: 30,
 
