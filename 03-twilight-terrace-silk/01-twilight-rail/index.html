@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暮海 · 凭栏 | Twilight Terrace · Rail</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body data-clock-pos="left-center">
+  <div id="stage" aria-label="Dynamic Wallpaper Stage">
+    <!-- Layer 0: Native 2K artwork (or optional custom image / WebM loop override) -->
+    <div id="bg-layer">
+      <img id="bg-artwork" class="bg-img" src="assets/artwork.jpg?v=1" alt="暮海 · 凭栏" draggable="false" />
+      <img id="bg-custom" class="bg-img" alt="" draggable="false" />
+      <video id="bg-video" loop muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+
+    <!-- Layer 1: Whisper-light atmospheric edge vignette -->
+    <div id="vignette-layer" aria-hidden="true"></div>
+
+    <!-- Layer 2: Mid-depth twilight sparkles & wind-drifting petals -->
+    <canvas id="canvas-mid" aria-hidden="true"></canvas>
+
+    <!-- Layer 3: Editorial minimalist clock in left twilight negative space -->
+    <section id="clock-hud" aria-label="Clock">
+      <div id="clock-time">12:00</div>
+      <div id="clock-meta">
+        <span id="clock-date">DEC 11</span>
+        <span class="meta-dot">·</span>
+        <span id="clock-weekday">FRIDAY</span>
+      </div>
+      <canvas id="audio-filament" class="is-hidden" width="220" height="24" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- Layer 4: Minimalist frosted media capsule (auto-hidden when idle) -->
+    <aside id="media-capsule" class="is-idle" aria-label="Now Playing">
+      <div class="media-cover-wrap">
+        <img id="media-cover" alt="" />
+        <div class="media-cover-fallback">♪</div>
+      </div>
+      <div class="media-info">
+        <div id="media-title">No Media Playing</div>
+        <div id="media-artist">Media Integration</div>
+      </div>
+    </aside>
+
+    <!-- Layer 5: Foreground shallow-DOF backlit petals -->
+    <canvas id="canvas-fg" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- Whisper-quiet browser preview controls (auto-hidden inside Wallpaper Engine) -->
+  <div id="quick-bar" aria-label="Preview Controls">
+    <button id="clock-quick-btn" class="quick-action" type="button" title="隐藏/显示时钟 (C)">时钟 · C</button>
+    <span class="quick-divider" aria-hidden="true"></span>
+    <button id="studio-toggle" class="quick-action" type="button" title="展开预览参数 (H)">设置 · H</button>
+  </div>
+
+  <aside id="preview-studio" class="collapsed" aria-label="Browser Preview Controls">
+    <header class="studio-header">
+      <div>
+        <h2>暮海 · 凭栏 预览</h2>
+        <p>快捷键 C 显隐时钟 · H 展开设置 · 导入 WE 自动隐藏</p>
+      </div>
+      <button id="studio-close" type="button" aria-label="Close">×</button>
+    </header>
+
+    <div class="studio-body">
+      <div class="control-row">
+        <label><input id="ctrl-clock" type="checkbox" checked /> 显示极简时钟</label>
+        <label><input id="ctrl-petals" type="checkbox" checked /> 海风飘落花瓣</label>
+      </div>
+
+      <div class="control-row">
+        <label><input id="ctrl-sparkles" type="checkbox" checked /> 暮色星尘微光</label>
+        <label><input id="ctrl-breathing" type="checkbox" checked /> 极缓呼吸缩放</label>
+      </div>
+
+      <div class="control-row">
+        <label><input id="ctrl-breeze-audio" type="checkbox" /> 轻柔海风白噪音</label>
+        <label><input id="ctrl-vis" type="checkbox" /> 极细音频线</label>
+      </div>
+
+      <div class="control-group">
+        <label for="ctrl-clock-pos">时钟位置</label>
+        <select id="ctrl-clock-pos">
+          <option value="left-center">左侧留白居中（推荐）</option>
+          <option value="top-left">左上角</option>
+          <option value="bottom-left">左下角</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>花瓣数量 <span id="val-petals">12</span></label>
+        <input id="ctrl-petal-density" type="range" min="0" max="48" value="12" />
+      </div>
+
+      <div class="control-group">
+        <label>鼠标微视差 <span id="val-parallax">26%</span></label>
+        <input id="ctrl-parallax" type="range" min="0" max="100" value="26" />
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        <span>也可拖入自定义图片或 .webm 循环视频替换</span>
+        <label class="file-btn">
+          选择本地文件
+          <input id="local-file-input" type="file" accept="image/*,video/*" />
+        </label>
+        <button id="reset-media-btn" type="button" class="ghost-btn">恢复内置 2K 原画</button>
+      </div>
+
+      <div id="studio-toast" class="studio-toast" role="status"></div>
+    </div>
+  </aside>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
