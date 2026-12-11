@@ -1,0 +1,300 @@
+{
+  "contentrating": "Everyone",
+  "description": "夜雨 · 暗香 [4K 室内雨窗 / 时钟音乐默认隐藏] — 顶层雨夜落地窗丰润曲线原版（左臂搭枕）4K 动态壁纸。丰盈沙漏曲线、玻璃镜像与暗酒红细高跟，搭配仅限左侧窗面的慢滑折射雨滴、离线室内听雨白噪音与默认隐藏的极简时钟及音乐播放组件。\n\nMidnight Rain Velvet Curves A — Native 4K penthouse rain-window wallpaper preserving the fuller sculpted curve edition with velvet pillow poise, glass reflection, masked sliding raindrops, offline muffled indoor rain ambience, and default-hidden minimalist clock + Media Integration widgets.",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "localization": {
+      "en-us": {
+        "ui_section_art": "── Artwork & Tone ──",
+        "ui_customimage": "Custom Image Override (PNG/JPG/WebP)",
+        "ui_customvideo": "Custom Loop Video Override (.webm / .ogg)",
+        "ui_brightness": "Brightness (%)",
+        "ui_vignette": "Subtle Edge Vignette (%)",
+        "ui_section_motion": "── Rain Atmosphere & Depth ──",
+        "ui_parallax": "Mouse Parallax Strength (%)",
+        "ui_breathing": "Ultra-Slow Breathing Zoom",
+        "ui_showrain": "Sliding Glass Raindrops",
+        "ui_raindensity": "Rain Density",
+        "ui_rainspeed": "Rain Speed (%)",
+        "ui_showmist": "Nocturnal City Bokeh Shimmer",
+        "ui_mistdensity": "Bokeh Shimmer Count",
+        "ui_rainaudio": "Muffled Indoor Rain Audio (Offline)",
+        "ui_rainvolume": "Rain Audio Volume (%)",
+        "ui_section_clock": "── Minimalist Clock (Hidden by Default) ──",
+        "ui_showclock": "Show Clock",
+        "ui_clock24h": "24-Hour Format",
+        "ui_showseconds": "Show Seconds",
+        "ui_showdate": "Show Date & Weekday",
+        "ui_clockpos": "Clock & Media Widget Position",
+        "ui_pos_leftcenter": "Left-Mid Dark Pocket (Recommended)",
+        "ui_pos_topleft": "Top Left",
+        "ui_pos_bottomleft": "Bottom Left",
+        "ui_clocksize": "Clock Size (%)",
+        "ui_clockopacity": "Clock Opacity (%)",
+        "ui_section_audio": "── Optional Media Widget (Hidden by Default) ──",
+        "ui_showmedia": "Show Now-Playing Media Widget",
+        "ui_showvisualizer": "Hairline Audio Spectrum (Optional)",
+        "ui_audioreact": "Audio-Reactive Bokeh Shimmer (%)"
+      },
+      "zh-chs": {
+        "ui_section_art": "── 画面光影与自定义素材 ──",
+        "ui_customimage": "替换为自定义图片（PNG/JPG/WebP）",
+        "ui_customvideo": "替换为循环视频（.webm / .ogg）",
+        "ui_brightness": "画面亮度 (%)",
+        "ui_vignette": "轻微边缘暗角 (%)",
+        "ui_section_motion": "── 雨夜微动效与氛围声场 ──",
+        "ui_parallax": "鼠标轻微 3D 视差 (%)",
+        "ui_breathing": "极缓呼吸感微缩放",
+        "ui_showrain": "窗面滑落雨滴",
+        "ui_raindensity": "雨势密度",
+        "ui_rainspeed": "滑落 / 下落速度 (%)",
+        "ui_showmist": "都市霓虹微光气韵",
+        "ui_mistdensity": "微光数量",
+        "ui_rainaudio": "室内听雨白噪音（离线合成）",
+        "ui_rainvolume": "雨声音量 (%)",
+        "ui_section_clock": "── 极简时钟（默认不显示） ──",
+        "ui_showclock": "显示时钟",
+        "ui_clock24h": "24 小时制",
+        "ui_showseconds": "显示秒数",
+        "ui_showdate": "显示日期与星期",
+        "ui_clockpos": "时钟与音乐组件位置",
+        "ui_pos_leftcenter": "左中暗区居中（推荐）",
+        "ui_pos_topleft": "左上角",
+        "ui_pos_bottomleft": "左下角",
+        "ui_clocksize": "时钟大小 (%)",
+        "ui_clockopacity": "时钟不透明度 (%)",
+        "ui_section_audio": "── 可选音乐播放组件（默认不显示） ──",
+        "ui_showmedia": "播放音乐时显示极简曲目组件",
+        "ui_showvisualizer": "极细音频微频谱（默认关闭）",
+        "ui_audioreact": "微光随音乐轻柔呼吸 (%)"
+      }
+    },
+    "properties": {
+      "section_art": {
+        "order": 100,
+        "text": "ui_section_art",
+        "type": "text"
+      },
+      "customimage": {
+        "fileType": "image",
+        "order": 101,
+        "text": "ui_customimage",
+        "type": "file",
+        "value": ""
+      },
+      "customvideo": {
+        "fileType": "video",
+        "order": 102,
+        "text": "ui_customvideo",
+        "type": "file",
+        "value": ""
+      },
+      "brightness": {
+        "fraction": false,
+        "max": 120,
+        "min": 55,
+        "order": 103,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100
+      },
+      "vignette": {
+        "fraction": false,
+        "max": 75,
+        "min": 0,
+        "order": 104,
+        "text": "ui_vignette",
+        "type": "slider",
+        "value": 16
+      },
+      "section_motion": {
+        "order": 200,
+        "text": "ui_section_motion",
+        "type": "text"
+      },
+      "parallax": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 201,
+        "text": "ui_parallax",
+        "type": "slider",
+        "value": 24
+      },
+      "breathing": {
+        "order": 202,
+        "text": "ui_breathing",
+        "type": "bool",
+        "value": true
+      },
+      "showrain": {
+        "order": 203,
+        "text": "ui_showrain",
+        "type": "bool",
+        "value": true
+      },
+      "raindensity": {
+        "condition": "showrain.value == true",
+        "fraction": false,
+        "max": 80,
+        "min": 0,
+        "order": 204,
+        "text": "ui_raindensity",
+        "type": "slider",
+        "value": 22
+      },
+      "rainspeed": {
+        "condition": "showrain.value == true",
+        "fraction": false,
+        "max": 160,
+        "min": 25,
+        "order": 205,
+        "text": "ui_rainspeed",
+        "type": "slider",
+        "value": 72
+      },
+      "showmist": {
+        "order": 206,
+        "text": "ui_showmist",
+        "type": "bool",
+        "value": true
+      },
+      "mistdensity": {
+        "condition": "showmist.value == true",
+        "fraction": false,
+        "max": 60,
+        "min": 0,
+        "order": 207,
+        "text": "ui_mistdensity",
+        "type": "slider",
+        "value": 18
+      },
+      "rainaudio": {
+        "order": 208,
+        "text": "ui_rainaudio",
+        "type": "bool",
+        "value": false
+      },
+      "rainvolume": {
+        "condition": "rainaudio.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 209,
+        "text": "ui_rainvolume",
+        "type": "slider",
+        "value": 30
+      },
+      "section_clock": {
+        "order": 300,
+        "text": "ui_section_clock",
+        "type": "text"
+      },
+      "showclock": {
+        "order": 301,
+        "text": "ui_showclock",
+        "type": "bool",
+        "value": false
+      },
+      "clock24h": {
+        "condition": "showclock.value == true",
+        "order": 302,
+        "text": "ui_clock24h",
+        "type": "bool",
+        "value": true
+      },
+      "showseconds": {
+        "condition": "showclock.value == true",
+        "order": 303,
+        "text": "ui_showseconds",
+        "type": "bool",
+        "value": false
+      },
+      "showdate": {
+        "condition": "showclock.value == true",
+        "order": 304,
+        "text": "ui_showdate",
+        "type": "bool",
+        "value": true
+      },
+      "clockpos": {
+        "condition": "showclock.value == true || showmedia.value == true",
+        "index": 0,
+        "options": [
+          {
+            "label": "ui_pos_leftcenter",
+            "value": "left-center"
+          },
+          {
+            "label": "ui_pos_topleft",
+            "value": "top-left"
+          },
+          {
+            "label": "ui_pos_bottomleft",
+            "value": "bottom-left"
+          }
+        ],
+        "order": 305,
+        "text": "ui_clockpos",
+        "type": "combo",
+        "value": "left-center"
+      },
+      "clocksize": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 140,
+        "min": 65,
+        "order": 306,
+        "text": "ui_clocksize",
+        "type": "slider",
+        "value": 94
+      },
+      "clockopacity": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 15,
+        "order": 307,
+        "text": "ui_clockopacity",
+        "type": "slider",
+        "value": 88
+      },
+      "section_audio": {
+        "order": 400,
+        "text": "ui_section_audio",
+        "type": "text"
+      },
+      "showmedia": {
+        "order": 401,
+        "text": "ui_showmedia",
+        "type": "bool",
+        "value": false
+      },
+      "showvisualizer": {
+        "order": 402,
+        "text": "ui_showvisualizer",
+        "type": "bool",
+        "value": false
+      },
+      "audioreact": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 403,
+        "text": "ui_audioreact",
+        "type": "slider",
+        "value": 30
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "genre": "Girls",
+  "tags": [
+    "Girls",
+    "Relaxing"
+  ],
+  "title": "夜雨 · 暗香 [4K 室内雨窗 / 时钟音乐默认隐藏] | Midnight Rain Velvet Curves A",
+  "type": "web",
+  "version": 1
+}

@@ -1,0 +1,6 @@
+# Internal visual reference library (never publish to public repo)
+reference-library/
+
+# OS metadata
+.DS_Store
+Thumbs.db
