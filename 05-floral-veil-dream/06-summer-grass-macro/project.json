@@ -1,0 +1,300 @@
+{
+  "contentrating": "Everyone",
+  "description": "花掩容 · 夏草青禾 [4K 柔焦花境 / 时钟音乐默认隐藏] — 一款 4K 盛夏草地侧卧狗尾草与洋甘菊覆眸壁纸。逆光细草轻拂闭目睫羽，左侧治愈青金光晕飘散蒲公英绒丝与微尘；时钟与音乐小组件默认隐藏。\n\nFloral Veil · Summer Grass Macro — Native 4K golden-hour meadow grass & wild chamomile macro wallpaper with drifting dandelion wisps, sunlit pollen sparkles, and default-hidden clock & media widgets.",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "localization": {
+      "en-us": {
+        "ui_section_art": "── Artwork & Tone ──",
+        "ui_customimage": "Custom Image Override (PNG/JPG/WebP)",
+        "ui_customvideo": "Custom Loop Video Override (.webm / .ogg)",
+        "ui_brightness": "Brightness (%)",
+        "ui_vignette": "Subtle Edge Vignette (%)",
+        "ui_section_motion": "── Floral Atmosphere & Depth ──",
+        "ui_parallax": "Mouse Parallax Strength (%)",
+        "ui_breathing": "Ultra-Slow Breathing Zoom",
+        "ui_showpetals": "Floating Dandelion Wisps",
+        "ui_petaldensity": "Petal / Particle Count",
+        "ui_petalspeed": "Drift Speed (%)",
+        "ui_showsparkles": "Luminous Dust & Light Motes",
+        "ui_sparkledensity": "Light Mote Count",
+        "ui_breezeaudio": "Soft Garden Breeze Audio (Offline)",
+        "ui_breezevolume": "Breeze Audio Volume (%)",
+        "ui_section_clock": "── Minimalist Clock (Hidden by Default) ──",
+        "ui_showclock": "Show Clock",
+        "ui_clock24h": "24-Hour Format",
+        "ui_showseconds": "Show Seconds",
+        "ui_showdate": "Show Date & Weekday",
+        "ui_clockpos": "Clock & Media Widget Position",
+        "ui_pos_leftcenter": "Left-Mid Negative Space (Recommended)",
+        "ui_pos_topleft": "Top Left",
+        "ui_pos_bottomleft": "Bottom Left",
+        "ui_clocksize": "Clock Size (%)",
+        "ui_clockopacity": "Clock Opacity (%)",
+        "ui_section_audio": "── Optional Media Widget (Hidden by Default) ──",
+        "ui_showmedia": "Show Now-Playing Media Widget",
+        "ui_showvisualizer": "Hairline Audio Spectrum (Optional)",
+        "ui_audioreact": "Audio-Reactive Glow Shimmer (%)"
+      },
+      "zh-chs": {
+        "ui_section_art": "── 画面光影与自定义素材 ──",
+        "ui_customimage": "替换为自定义图片（PNG/JPG/WebP）",
+        "ui_customvideo": "替换为循环视频（.webm / .ogg）",
+        "ui_brightness": "画面亮度 (%)",
+        "ui_vignette": "轻微边缘暗角 (%)",
+        "ui_section_motion": "── 花境微动效与氛围声场 ──",
+        "ui_parallax": "鼠标轻微 3D 视差 (%)",
+        "ui_breathing": "极缓呼吸感微缩放",
+        "ui_showpetals": "逆光蒲公英绒丝",
+        "ui_petaldensity": "飘瓣 / 粒子数量",
+        "ui_petalspeed": "飘落速度 (%)",
+        "ui_showsparkles": "通透微光与浮尘粒子",
+        "ui_sparkledensity": "微光数量",
+        "ui_breezeaudio": "轻柔花园微风白噪音（离线合成）",
+        "ui_breezevolume": "微风音量 (%)",
+        "ui_section_clock": "── 极简时钟（默认不显示） ──",
+        "ui_showclock": "显示时钟",
+        "ui_clock24h": "24 小时制",
+        "ui_showseconds": "显示秒数",
+        "ui_showdate": "显示日期与星期",
+        "ui_clockpos": "时钟与音乐组件位置",
+        "ui_pos_leftcenter": "左中留白区居中（推荐）",
+        "ui_pos_topleft": "左上角",
+        "ui_pos_bottomleft": "左下角",
+        "ui_clocksize": "时钟大小 (%)",
+        "ui_clockopacity": "时钟不透明度 (%)",
+        "ui_section_audio": "── 可选音乐播放组件（默认不显示） ──",
+        "ui_showmedia": "播放音乐时显示极简曲目组件",
+        "ui_showvisualizer": "极细音频微频谱（默认关闭）",
+        "ui_audioreact": "微光随音乐轻柔呼吸 (%)"
+      }
+    },
+    "properties": {
+      "section_art": {
+        "order": 100,
+        "text": "ui_section_art",
+        "type": "text"
+      },
+      "customimage": {
+        "fileType": "image",
+        "order": 101,
+        "text": "ui_customimage",
+        "type": "file",
+        "value": ""
+      },
+      "customvideo": {
+        "fileType": "video",
+        "order": 102,
+        "text": "ui_customvideo",
+        "type": "file",
+        "value": ""
+      },
+      "brightness": {
+        "fraction": false,
+        "max": 120,
+        "min": 60,
+        "order": 103,
+        "text": "ui_brightness",
+        "type": "slider",
+        "value": 100
+      },
+      "vignette": {
+        "fraction": false,
+        "max": 70,
+        "min": 0,
+        "order": 104,
+        "text": "ui_vignette",
+        "type": "slider",
+        "value": 12
+      },
+      "section_motion": {
+        "order": 200,
+        "text": "ui_section_motion",
+        "type": "text"
+      },
+      "parallax": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 201,
+        "text": "ui_parallax",
+        "type": "slider",
+        "value": 24
+      },
+      "breathing": {
+        "order": 202,
+        "text": "ui_breathing",
+        "type": "bool",
+        "value": true
+      },
+      "showpetals": {
+        "order": 203,
+        "text": "ui_showpetals",
+        "type": "bool",
+        "value": true
+      },
+      "petaldensity": {
+        "condition": "showpetals.value == true",
+        "fraction": false,
+        "max": 60,
+        "min": 0,
+        "order": 204,
+        "text": "ui_petaldensity",
+        "type": "slider",
+        "value": 14
+      },
+      "petalspeed": {
+        "condition": "showpetals.value == true",
+        "fraction": false,
+        "max": 160,
+        "min": 25,
+        "order": 205,
+        "text": "ui_petalspeed",
+        "type": "slider",
+        "value": 68
+      },
+      "showsparkles": {
+        "order": 206,
+        "text": "ui_showsparkles",
+        "type": "bool",
+        "value": true
+      },
+      "sparkledensity": {
+        "condition": "showsparkles.value == true",
+        "fraction": false,
+        "max": 60,
+        "min": 0,
+        "order": 207,
+        "text": "ui_sparkledensity",
+        "type": "slider",
+        "value": 24
+      },
+      "breezeaudio": {
+        "order": 208,
+        "text": "ui_breezeaudio",
+        "type": "bool",
+        "value": false
+      },
+      "breezevolume": {
+        "condition": "breezeaudio.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 209,
+        "text": "ui_breezevolume",
+        "type": "slider",
+        "value": 26
+      },
+      "section_clock": {
+        "order": 300,
+        "text": "ui_section_clock",
+        "type": "text"
+      },
+      "showclock": {
+        "order": 301,
+        "text": "ui_showclock",
+        "type": "bool",
+        "value": false
+      },
+      "clock24h": {
+        "condition": "showclock.value == true",
+        "order": 302,
+        "text": "ui_clock24h",
+        "type": "bool",
+        "value": true
+      },
+      "showseconds": {
+        "condition": "showclock.value == true",
+        "order": 303,
+        "text": "ui_showseconds",
+        "type": "bool",
+        "value": false
+      },
+      "showdate": {
+        "condition": "showclock.value == true",
+        "order": 304,
+        "text": "ui_showdate",
+        "type": "bool",
+        "value": true
+      },
+      "clockpos": {
+        "condition": "showclock.value == true || showmedia.value == true",
+        "index": 0,
+        "options": [
+          {
+            "label": "ui_pos_leftcenter",
+            "value": "left-center"
+          },
+          {
+            "label": "ui_pos_topleft",
+            "value": "top-left"
+          },
+          {
+            "label": "ui_pos_bottomleft",
+            "value": "bottom-left"
+          }
+        ],
+        "order": 305,
+        "text": "ui_clockpos",
+        "type": "combo",
+        "value": "left-center"
+      },
+      "clocksize": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 140,
+        "min": 65,
+        "order": 306,
+        "text": "ui_clocksize",
+        "type": "slider",
+        "value": 94
+      },
+      "clockopacity": {
+        "condition": "showclock.value == true",
+        "fraction": false,
+        "max": 100,
+        "min": 15,
+        "order": 307,
+        "text": "ui_clockopacity",
+        "type": "slider",
+        "value": 90
+      },
+      "section_audio": {
+        "order": 400,
+        "text": "ui_section_audio",
+        "type": "text"
+      },
+      "showmedia": {
+        "order": 401,
+        "text": "ui_showmedia",
+        "type": "bool",
+        "value": false
+      },
+      "showvisualizer": {
+        "order": 402,
+        "text": "ui_showvisualizer",
+        "type": "bool",
+        "value": false
+      },
+      "audioreact": {
+        "fraction": false,
+        "max": 100,
+        "min": 0,
+        "order": 403,
+        "text": "ui_audioreact",
+        "type": "slider",
+        "value": 28
+      }
+    },
+    "supportsaudioprocessing": true
+  },
+  "genre": "Girls",
+  "tags": [
+    "Girls",
+    "Relaxing"
+  ],
+  "title": "花掩容 · 夏草青禾 [4K 柔焦花境 / 时钟音乐默认隐藏] | Floral Veil · Summer Grass Macro",
+  "type": "web",
+  "version": 1
+}
